@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <button id="themeToggle" class="theme-toggle" aria-label="Toggle theme" title="Toggle theme (T)">Light</button>
+    <button id="historyBtn" class="history-toggle" aria-label="Open history" title="Open history (H)">History</button>
+    <button id="accentBtn" class="accent-toggle" aria-label="Change accent" title="Change accent color">Accent</button>
+    <div class="calculator" role="application" aria-label="Basic calculator">
+        <h1 class="title">Sahodev Roy</h1>
+        <div class="display-wrap">
+            <div id="miniExpr" class="mini-expression" aria-live="polite"></div>
+            <input id="display" class="display" type="text" value="0" readonly aria-live="polite" />
+        </div>
+        <div class="keys" role="group" aria-label="Calculator keys">
+            <button data-action="myr" class="btn function" aria-label="MyR">MyR</button>
+            <button data-action="clear" class="btn function" aria-label="Clear">C</button>
+            <button data-action="sign" class="btn function" aria-label="Toggle sign">±</button>
+            <button data-action="percent" class="btn function" aria-label="Percent">%</button>
+            <button data-action="divide" class="btn operator" aria-label="Divide">÷</button>
+
+            <button class="btn" data-digit="7">7</button>
+            <button class="btn" data-digit="8">8</button>
+            <button class="btn" data-digit="9">9</button>
+            <button data-action="multiply" class="btn operator" aria-label="Multiply">×</button>
+
+            <button class="btn" data-digit="4">4</button>
+            <button class="btn" data-digit="5">5</button>
+            <button class="btn" data-digit="6">6</button>
+            <button data-action="subtract" class="btn operator" aria-label="Subtract">−</button>
+
+            <button class="btn" data-digit="1">1</button>
+            <button class="btn" data-digit="2">2</button>
+            <button class="btn" data-digit="3">3</button>
+            <button data-action="add" class="btn operator" aria-label="Add">+</button>
+
+            <button class="btn zero" data-digit="0">0</button>
+            <button class="btn" data-digit=".">.</button>
+            <button id="copyBtn" class="btn function copy-btn" aria-label="Copy result" title="Copy result">Copy</button>
+            <button data-action="equals" class="btn equals" aria-label="Equals">=</button>
+        </div>
+    </div>
+
+    <div id="historyModal" class="modal-backdrop" aria-hidden="true" aria-labelledby="historyTitle" role="dialog">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 id="historyTitle">Calculation History</h2>
+                <button id="closeHistory" class="modal-close" aria-label="Close">✕</button>
+            </div>
+            <div class="modal-body">
+                <ul id="historyList" class="history-list" aria-live="polite"></ul>
+            </div>
+            <div class="modal-footer">
+                <button id="exportCsv" class="btn function">Export CSV</button>
+                <button id="clearHistory" class="btn function">Clear History</button>
+            </div>
+        </div>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
+
+
